@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Day Mode Palette (ref2) */
+  --bg-desk: #fff8e8;
+  --bg-backdrop: #dce5b5;
+  --bg-surface: #fffdf7;
+  --bg-accent-band: #f5b5cc;
+  --text-primary: #25243a;
+  --text-muted: #52506e;
+  --accent-primary: #f47750;
+  --accent-star: #ffd66b;
+  --accent-secondary: #a9d5f5;
+  --border-ink: #25243a;
+  --shadow-ink: rgba(37, 36, 58, 0.22);
+}
+
+.dark {
+  /* Night Mode Palette (ref1 — cosmic indigo, star gold, warm coral & berry pink) */
+  --bg-desk: #161033;
+  --bg-backdrop: #22194d;
+  --bg-surface: #2b205e;
+  --bg-accent-band: #382873;
+  --text-primary: #fff8e8;
+  --text-muted: #d4c8f0;
+  --accent-primary: #ff7a45;
+  --accent-star: #ffe853;
+  --accent-secondary: #f05fa8;
+  --border-ink: #ffe853;
+  --shadow-ink: rgba(12, 7, 32, 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: 'SVN-Gotham', 'SVN Gotham', 'Gotham', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--bg-desk);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  @media (pointer: fine) {
+    body {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 1.5L16.2 8.8L24 9.7L18.1 15L19.8 22.8L13 18.8L6.2 22.8L7.9 15L2 9.7L9.8 8.8L13 1.5Z' fill='%23FFD66B' stroke='%2325243A' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 6 4, auto;
+    }
+
+    a, button, [role="tab"], [role="button"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1.5L17.5 9.5L26 10.5L19.6 16.4L21.4 25L14 20.6L6.6 25L8.4 16.4L2 10.5L10.5 9.5L14 1.5Z' fill='%23FF7A45' stroke='%2325243A' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 7 5, pointer;
+    }
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes bg-drift {
+  0%, 100% {
+    transform: scale(1.08) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-10px, -6px, 0);
+  }
+}
+
+.animate-bg-drift {
+  animation: bg-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes starfall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-starfall {
+  animation-name: starfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-bg-drift,
+  .animate-starfall,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Parallax star background image (Day & Night) */
+.bg-parallax-stars {
+  background-color: var(--bg-desk);
+  background-image: url('/assets/backgrounds/day-stars-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.dark .bg-parallax-stars {
+  background-color: var(--bg-desk);
+  background-image: url('/assets/backgrounds/night-stars-bg.jpg');
+}
+
+.bg-paper-grain {
+  background-color: transparent;
+}
+
+/* Transparent over full-page star backgrounds in both Day & Night modes */
+.bg-polka-sage {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Notebook ruled lines */
+.bg-notebook-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(169, 213, 245, 0.45) 31px,
+    rgba(169, 213, 245, 0.45) 32px
+  );
+}
+
+.dark .bg-notebook-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(240, 95, 168, 0.16) 31px,
+    rgba(240, 95, 168, 0.16) 32px
+  );
+}
+
+/* Subtle diagonal sunlight beam (Day) / cosmic glow (Night) */
+.sunlight-wash {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 248, 232, 0.28) 38%,
+    rgba(255, 248, 232, 0.08) 65%,
+    rgba(37, 36, 58, 0.08) 100%
+  );
+}
+
+.dark .sunlight-wash {
+  background: radial-gradient(
+    circle at 68% 35%,
+    rgba(240, 95, 168, 0.18) 0%,
+    rgba(255, 232, 83, 0.08) 32%,
+    rgba(22, 16, 51, 0.35) 75%
+  );
+}
+
+/* Washi tape serrated edge look */
+.washi-tape {
+  mask-image: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%);
+}

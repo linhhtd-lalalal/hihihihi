@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#DCE5B5"/>
+  <rect y="400" width="1200" height="230" fill="#F5B5CC"/>
+  <circle cx="140" cy="110" r="36" fill="#FFF8E8" fill-opacity="0.35"/>
+  <circle cx="340" cy="210" r="36" fill="#FFF8E8" fill-opacity="0.35"/>
+  <circle cx="960" cy="130" r="36" fill="#FFF8E8" fill-opacity="0.35"/>
+  <circle cx="1090" cy="280" r="36" fill="#FFF8E8" fill-opacity="0.35"/>
+  <g transform="translate(120 115)">
+    <rect width="960" height="400" rx="28" fill="#FFF8E8" stroke="#25243A" stroke-width="4"/>
+    <rect x="34" y="-18" width="160" height="36" rx="4" fill="#F47750" fill-opacity="0.85" transform="rotate(-3 34 -18)"/>
+    <rect x="740" y="-14" width="160" height="36" rx="4" fill="#A9D5F5" fill-opacity="0.85" transform="rotate(4 740 -14)"/>
+    <text x="80" y="135" fill="#25243A" font-family="Georgia, serif" font-size="64" font-weight="700">Hi, I'm Ha Thi Dieu Linh!</text>
+    <text x="80" y="205" fill="#25243A" font-family="Arial, sans-serif" font-size="30" font-weight="600">Turning ideas into meaningful digital experiences.</text>
+    <text x="80" y="265" fill="#25243A" fill-opacity="0.78" font-family="Arial, sans-serif" font-size="24">Digital Business @ FTU • Performance Marketing • UX/UI • Product</text>
+    <rect x="80" y="310" width="230" height="52" rx="14" fill="#FFD66B" stroke="#25243A" stroke-width="3"/>
+    <text x="112" y="344" fill="#25243A" font-family="Arial, sans-serif" font-size="22" font-weight="700">Explore Scrapbook</text>
+  </g>
+</svg>
